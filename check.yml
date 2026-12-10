@@ -1,0 +1,33 @@
+# 複製到你們 repo 的 .github/workflows/check.yml
+# 每次 push 到 dev（和交作業時的 main）自動跑：契約 → 單元測試 → score.py。
+# 不呼叫任何模型、不需要金鑰：模型的回答用 --cache replay 重播 llm_cache.jsonl（team-guide.md 第 5 節）。
+name: check
+on:
+  push:
+    branches: [dev, main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      # CI 只裝跑得動 replay 的套件；torch、transformers 這類大的留在 Colab
+      - run: pip install -r requirements-ci.txt
+      - name: 契約
+        run: python -X utf8 tools/check_contract.py --phase 2 --bot bot.py --cache replay
+      - name: 單元測試（零件的契約測試）
+        run: python -m pytest -q tests
+      - name: score.py（開發集）
+        run: |
+          python -X utf8 tools/score.py --phase 2 --bot bot.py --cache replay \
+            --report report.json --html report.html | tee score.txt
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat score.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: score-report
+          path: report.*

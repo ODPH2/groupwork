@@ -1,0 +1,9 @@
+# 複製到你們 repo 的最上層。版本寫死（==）：每個人的筆電、Colab、CI 裝到的都一樣。
+# Colab 啟動器第 3 格會照這個檔案安裝。
+#
+# 起始只有 team-kit 的 server.py 需要的套件。你們加了什麼，就在下面加一行（寫死版本），例如：
+#   雲端 LLM 的 SDK（看你們用哪一家）
+#   自架模型（L7）：transformers、bitsandbytes、peft…（大套件，只在 Colab 用；CI 不裝）
+# 查自己裝的版本：pip show 套件名稱
+
+python-dotenv==1.2.2      # server.py 用 load_dotenv() 讀 .env

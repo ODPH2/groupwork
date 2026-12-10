@@ -1,0 +1,144 @@
+{
+ "log": "chat01.jsonl",
+ "title": "同事午餐團購（基本款）",
+ "contract": "1.0",
+ "final_orders": [
+  {
+   "person": "Amy",
+   "item_id": "TE03",
+   "size": "M",
+   "sugar": "無糖",
+   "ice": "去冰",
+   "qty": 1,
+   "price": 40,
+   "status": "ok"
+  },
+  {
+   "person": "小陳",
+   "item_id": "TE03",
+   "size": "M",
+   "sugar": "微糖",
+   "ice": "去冰",
+   "qty": 1,
+   "price": 40,
+   "status": "ok"
+  },
+  {
+   "person": "Joy",
+   "item_id": "TE04",
+   "size": "M",
+   "sugar": "半糖",
+   "ice": "少冰",
+   "qty": 1,
+   "price": 40,
+   "status": "ok"
+  },
+  {
+   "person": "Ben",
+   "item_id": "CH02",
+   "size": "L",
+   "sugar": "半糖",
+   "ice": "少冰",
+   "qty": 1,
+   "price": 65,
+   "status": "ok"
+  },
+  {
+   "person": "Grace",
+   "item_id": "TE10",
+   "size": "L",
+   "sugar": "微糖",
+   "ice": "微冰",
+   "qty": 1,
+   "price": 65,
+   "status": "ok"
+  },
+  {
+   "person": "小美",
+   "item_id": "LA01",
+   "size": "L",
+   "sugar": "少糖",
+   "ice": "少冰",
+   "qty": 1,
+   "price": 80,
+   "status": "ok"
+  },
+  {
+   "person": "Mia",
+   "item_id": "IC01",
+   "size": "M",
+   "sugar": "半糖",
+   "ice": "正常冰",
+   "qty": 1,
+   "price": 55,
+   "status": "ok"
+  },
+  {
+   "person": "Leo",
+   "item_id": "TE03",
+   "size": "L",
+   "sugar": "微糖",
+   "ice": "去冰",
+   "qty": 1,
+   "price": 45,
+   "status": "ok"
+  },
+  {
+   "person": "Ken",
+   "item_id": "TE03",
+   "size": "L",
+   "sugar": "微糖",
+   "ice": "少冰",
+   "qty": 1,
+   "price": 45,
+   "status": "ok"
+  },
+  {
+   "person": "Kevin",
+   "item_id": "CH02",
+   "size": "M",
+   "sugar": "半糖",
+   "ice": "去冰",
+   "qty": 2,
+   "price": 110,
+   "status": "ok"
+  },
+  {
+   "person": "阿德",
+   "item_id": "TE09",
+   "size": "L",
+   "sugar": "全糖",
+   "ice": "正常冰",
+   "qty": 1,
+   "price": 65,
+   "status": "ok"
+  }
+ ],
+ "should_clarify": [
+  "e06",
+  "e12"
+ ],
+ "may_clarify": [
+  "e05",
+  "e11",
+  "e16",
+  "e24"
+ ],
+ "media_text": {
+  "e05": "我要一杯大杯的黃金烏龍，半糖，少冰"
+ },
+ "notes": {
+  "e03": "+1 跟的是當時的 Amy（四季春 中杯 微糖 去冰）；e14 Amy 改無糖，小陳不跟著改。",
+  "e05": "語音（合成）。轉文字可能出錯，要對得到菜單；後來 e17 改中杯。",
+  "e06": "「珍奶」沒有大小、甜度、冰塊 → 要追問；e07 是 Ben 的回答。",
+  "e08": "一則兩杯，兩列；e19 取消的是「無糖」那一杯。",
+  "e10": "幫別人點：這一列的 person 是小美，不是阿德。",
+  "e11": "問問題，不是點單；回答菜單沒有咖啡就好（追問不扣分）。",
+  "e12": "美式咖啡不在菜單 → 要告訴她、請她換；e13 換成冰淇淋紅茶。",
+  "e15": "「四級春」是打錯字；三分糖 → 微糖；冰塊少一點 → 少冰。",
+  "e16": "台語：「我也要一杯，跟 Leo 一樣」→ 當時的 Leo（少冰）；e23 Leo 改去冰，Ken 不跟著改。",
+  "e24": "問問題，不改任何單。",
+  "e25": "「那杯我要兩杯」→ qty 改成 2。",
+  "e28": "結單後才點 → 不能進表格；回一句已經結單。"
+ }
+}

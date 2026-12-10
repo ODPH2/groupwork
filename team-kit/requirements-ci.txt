@@ -1,0 +1,6 @@
+# 複製到你們 repo 的最上層。GitHub Actions（check.yml）只裝這個檔案。
+# CI 不呼叫模型（--cache replay），所以 torch、transformers 這類大套件不要放這裡。
+# 但 bot.py 在檔案最上面 import 的套件（例如雲端 LLM 的 SDK）要放：不然 import 就失敗。
+
+python-dotenv==1.2.2      # server.py 用 load_dotenv() 讀 .env
+pytest==9.2.0             # check.yml 的「單元測試」步驟
